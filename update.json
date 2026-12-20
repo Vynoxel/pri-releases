@@ -1,10 +1,10 @@
 {
-  "version": "2.2.0",
-  "notes": "- Cập nhật ngay trong app, không cần GitHub Releases\n- Sửa vạch sọc dưới nền mờ ở thư viện\n- Làm rối mã trong APK",
-  "size": 103693930,
-  "sha256": "ea4d7331b49157784c91701fddc266f9a93a2d5cc6ee27eef46e1fa478238626",
+  "version": "2.3.0",
+  "notes": "- Thêm Báo lỗi (Cài đặt › Báo lỗi, menu trong game)\n- App bị văng sẽ hỏi gửi báo lỗi ở lần mở sau",
+  "size": 103696674,
+  "sha256": "ca75488a13ad9a310f1716fd80adde5ef1aedf8d4d9fa85d25b8026764dd6513",
   "parts": [
-    "apk/PriPlayer-2.2.0.apk.part00",
-    "apk/PriPlayer-2.2.0.apk.part01"
+    "apk/PriPlayer-2.3.0.apk.part00",
+    "apk/PriPlayer-2.3.0.apk.part01"
   ]
 }
