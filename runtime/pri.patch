@@ -1,0 +1,982 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index a7bee20..164fef7 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -1,39 +1,21 @@
+-apply plugin: 'com.android.application'
++// Winlator 10.1 (LGPL-2.1, github.com/brunodev85/winlator) built as a library inside Pri Player (see /runtime/README.md).
++plugins { id 'com.android.library' }
+ 
+ android {
++    namespace 'com.winlator'
+     compileSdk 30
+ 
+     defaultConfig {
+-        applicationId 'com.winlator'
+         minSdkVersion 26
+-        targetSdkVersion 28
+-        versionCode 16
+-        versionName "7.1"
++        ndk { abiFilters 'arm64-v8a' }
+     }
+ 
+-    buildTypes {
+-        debug {
+-            minifyEnabled true
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+-
+-            ndk {
+-                abiFilters 'arm64-v8a', 'armeabi-v7a'
+-            }
+-        }
+-    }
+-
+-    lintOptions {
+-        checkReleaseBuilds false
+-    }
++    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
++    androidResources { noCompress 'txz', 'tzst' }
++    lint { checkReleaseBuilds false; abortOnError false }
+ 
+     ndkVersion '22.1.7171670'
+-
+-    externalNativeBuild {
+-        cmake {
+-            version '3.22.1'
+-            path 'src/main/cpp/CMakeLists.txt'
+-        }
+-    }
++    externalNativeBuild { cmake { version '3.22.1'; path 'src/main/cpp/CMakeLists.txt' } }
+ }
+ 
+ dependencies {
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 596a102..97452f1 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8" standalone="no"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.winlator">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+     <uses-feature
+         android:glEsVersion="0x00020000"
+         android:required="true" />
+@@ -23,24 +23,22 @@
+     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+ 
+-    <application
+-        android:icon="@mipmap/ic_launcher"
+-        android:appCategory="game"
+-        android:isGame="true"
+-        android:extractNativeLibs="true"
+-        android:allowAudioPlaybackCapture="true"
+-        android:label="@string/app_name">
++    <!-- Pri: application attributes come from Pri Player; this library only adds its components. -->
++    <application>
+ 
+         <activity android:name="com.winlator.MainActivity"
+             android:theme="@style/AppTheme"
+-            android:exported="true"
++            android:exported="false"
++            android:label="Pri Player – PC (Winlator)"
+             android:screenOrientation="sensor"
+-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation">
+-            <intent-filter>
+-                <action android:name="android.intent.action.MAIN"/>
+-                <category android:name="android.intent.category.LAUNCHER"/>
+-            </intent-filter>
+-        </activity>
++            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation" />
++
++        <!-- Pri Player starts Windows games here: extras exe_path / title / exec_args. -->
++        <activity android:name="com.winlator.PriLaunchActivity"
++            android:theme="@style/AppTheme"
++            android:exported="false"
++            android:excludeFromRecents="true"
++            android:noHistory="true" />
+ 
+         <activity android:name="com.winlator.XServerDisplayActivity"
+             android:exported="false"
+diff --git a/app/src/main/assets/imagefs.txz b/app/src/main/assets/imagefs.txz
+deleted file mode 100644
+index ebff812..0000000
+--- a/app/src/main/assets/imagefs.txz
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:00a283c7d3e9ed2399b8d73175f92a3932b65e86925f7a5bd0fe0d4736e81e8a
+-size 165829076
+diff --git a/app/src/main/cpp/winlator/native_handle.h b/app/src/main/cpp/winlator/native_handle.h
+new file mode 100644
+index 0000000..f32a8f2
+--- /dev/null
++++ b/app/src/main/cpp/winlator/native_handle.h
+@@ -0,0 +1,28 @@
++/*
++ * Copyright (C) 2009 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++/* Layout from AOSP system/core/libcutils/include/cutils/native_handle.h; missing from the Winlator 10.1 tree. */
++#ifndef NATIVE_HANDLE_H_
++#define NATIVE_HANDLE_H_
++
++typedef struct native_handle {
++    int version; /* sizeof(native_handle_t) */
++    int numFds;  /* number of file-descriptors at &data[0] */
++    int numInts; /* number of ints at &data[numFds] */
++    int data[0]; /* numFds + numInts ints */
++} native_handle_t;
++
++#endif
+diff --git a/app/src/main/java/com/winlator/ContainersFragment.java b/app/src/main/java/com/winlator/ContainersFragment.java
+index ef806b5..d5498ec 100644
+--- a/app/src/main/java/com/winlator/ContainersFragment.java
++++ b/app/src/main/java/com/winlator/ContainersFragment.java
+@@ -137,43 +137,42 @@ public class ContainersFragment extends Fragment {
+             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) listItemMenu.setForceShowIcon(true);
+ 
+             listItemMenu.setOnMenuItemClickListener((menuItem) -> {
+-                switch (menuItem.getItemId()) {
+-                    case R.id.container_run:
+-                        if (!XrActivity.isSupported()) {
+-                            Intent intent = new Intent(context, XServerDisplayActivity.class);
+-                            intent.putExtra("container_id", container.id);
+-                            context.startActivity(intent);
+-                        }
+-                        else XrActivity.openIntent(getActivity(), container.id, null);
+-                        break;
+-                    case R.id.container_edit:
+-                        FragmentManager fragmentManager = getParentFragmentManager();
+-                        fragmentManager.beginTransaction()
+-                            .addToBackStack(null)
+-                            .replace(R.id.FLFragmentContainer, new ContainerDetailFragment(container.id))
+-                            .commit();
+-                        break;
+-                    case R.id.container_duplicate:
+-                        ContentDialog.confirm(getContext(), R.string.do_you_want_to_duplicate_this_container, () -> {
+-                            preloaderDialog.show(R.string.duplicating_container);
+-                            manager.duplicateContainerAsync(container, () -> {
+-                                preloaderDialog.close();
+-                                loadContainersList();
+-                            });
++                int pressedId = menuItem.getItemId(); // Pri: R ids are not constants in a library module
++                if (pressedId == R.id.container_run) {
++                    if (!XrActivity.isSupported()) {
++                        Intent intent = new Intent(context, XServerDisplayActivity.class);
++                        intent.putExtra("container_id", container.id);
++                        context.startActivity(intent);
++                    }
++                    else XrActivity.openIntent(getActivity(), container.id, null);
++                }
++                else if (pressedId == R.id.container_edit) {
++                    FragmentManager fragmentManager = getParentFragmentManager();
++                    fragmentManager.beginTransaction()
++                        .addToBackStack(null)
++                        .replace(R.id.FLFragmentContainer, new ContainerDetailFragment(container.id))
++                        .commit();
++                }
++                else if (pressedId == R.id.container_duplicate) {
++                    ContentDialog.confirm(getContext(), R.string.do_you_want_to_duplicate_this_container, () -> {
++                        preloaderDialog.show(R.string.duplicating_container);
++                        manager.duplicateContainerAsync(container, () -> {
++                            preloaderDialog.close();
++                            loadContainersList();
+                         });
+-                        break;
+-                    case R.id.container_remove:
+-                        ContentDialog.confirm(getContext(), R.string.do_you_want_to_remove_this_container, () -> {
+-                            preloaderDialog.show(R.string.removing_container);
+-                            manager.removeContainerAsync(container, () -> {
+-                                preloaderDialog.close();
+-                                loadContainersList();
+-                            });
++                    });
++                }
++                else if (pressedId == R.id.container_remove) {
++                    ContentDialog.confirm(getContext(), R.string.do_you_want_to_remove_this_container, () -> {
++                        preloaderDialog.show(R.string.removing_container);
++                        manager.removeContainerAsync(container, () -> {
++                            preloaderDialog.close();
++                            loadContainersList();
+                         });
+-                        break;
+-                    case R.id.container_info:
+-                        (new StorageInfoDialog(getActivity(), container)).show();
+-                        break;
++                    });
++                }
++                else if (pressedId == R.id.container_info) {
++                    (new StorageInfoDialog(getActivity(), container)).show();
+                 }
+                 return true;
+             });
+diff --git a/app/src/main/java/com/winlator/ControlsEditorActivity.java b/app/src/main/java/com/winlator/ControlsEditorActivity.java
+index 7959545..e90c0e3 100644
+--- a/app/src/main/java/com/winlator/ControlsEditorActivity.java
++++ b/app/src/main/java/com/winlator/ControlsEditorActivity.java
+@@ -62,24 +62,23 @@ public class ControlsEditorActivity extends AppCompatActivity implements View.On
+ 
+     @Override
+     public void onClick(View v) {
+-        switch (v.getId()) {
+-            case R.id.BTAddElement:
+-                if (!inputControlsView.addElement()) {
+-                    AppUtils.showToast(this, R.string.no_profile_selected);
+-                }
+-                break;
+-            case R.id.BTRemoveElement:
+-                if (!inputControlsView.removeElement()) {
+-                    AppUtils.showToast(this, R.string.no_control_element_selected);
+-                }
+-                break;
+-            case R.id.BTElementSettings:
+-                ControlElement selectedElement = inputControlsView.getSelectedElement();
+-                if (selectedElement != null) {
+-                    showControlElementSettings(v);
+-                }
+-                else AppUtils.showToast(this, R.string.no_control_element_selected);
+-                break;
++        int pressedId = v.getId(); // Pri: R ids are not constants in a library module
++        if (pressedId == R.id.BTAddElement) {
++            if (!inputControlsView.addElement()) {
++                AppUtils.showToast(this, R.string.no_profile_selected);
++            }
++        }
++        else if (pressedId == R.id.BTRemoveElement) {
++            if (!inputControlsView.removeElement()) {
++                AppUtils.showToast(this, R.string.no_control_element_selected);
++            }
++        }
++        else if (pressedId == R.id.BTElementSettings) {
++            ControlElement selectedElement = inputControlsView.getSelectedElement();
++            if (selectedElement != null) {
++                showControlElementSettings(v);
++            }
++            else AppUtils.showToast(this, R.string.no_control_element_selected);
+         }
+     }
+ 
+diff --git a/app/src/main/java/com/winlator/MainActivity.java b/app/src/main/java/com/winlator/MainActivity.java
+index 69f566f..e0269ef 100644
+--- a/app/src/main/java/com/winlator/MainActivity.java
++++ b/app/src/main/java/com/winlator/MainActivity.java
+@@ -148,22 +148,21 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
+             fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+         }
+ 
+-        switch (item.getItemId()) {
+-            case R.id.main_menu_shortcuts:
+-                show(new ShortcutsFragment());
+-                break;
+-            case R.id.main_menu_containers:
+-                show(new ContainersFragment());
+-                break;
+-            case R.id.main_menu_input_controls:
+-                show(new InputControlsFragment(selectedProfileId));
+-                break;
+-            case R.id.main_menu_settings:
+-                show(new SettingsFragment());
+-                break;
+-            case R.id.main_menu_about:
+-                showAboutDialog();
+-                break;
++        int pressedId = item.getItemId(); // Pri: R ids are not constants in a library module
++        if (pressedId == R.id.main_menu_shortcuts) {
++            show(new ShortcutsFragment());
++        }
++        else if (pressedId == R.id.main_menu_containers) {
++            show(new ContainersFragment());
++        }
++        else if (pressedId == R.id.main_menu_input_controls) {
++            show(new InputControlsFragment(selectedProfileId));
++        }
++        else if (pressedId == R.id.main_menu_settings) {
++            show(new SettingsFragment());
++        }
++        else if (pressedId == R.id.main_menu_about) {
++            showAboutDialog();
+         }
+         return true;
+     }
+diff --git a/app/src/main/java/com/winlator/PriLaunchActivity.java b/app/src/main/java/com/winlator/PriLaunchActivity.java
+new file mode 100644
+index 0000000..5fc6809
+--- /dev/null
++++ b/app/src/main/java/com/winlator/PriLaunchActivity.java
+@@ -0,0 +1,143 @@
++package com.winlator;
++
++import android.Manifest;
++import android.app.ProgressDialog;
++import android.content.pm.PackageManager;
++import android.os.Bundle;
++import android.widget.Toast;
++
++import androidx.appcompat.app.AppCompatActivity;
++
++import com.winlator.box86_64.Box86_64Preset;
++import com.winlator.container.Container;
++import com.winlator.container.ContainerManager;
++import com.winlator.xenvironment.ImageFs;
++import com.winlator.xenvironment.ImageFsInstaller;
++
++import org.json.JSONObject;
++
++import java.io.File;
++import java.io.FileWriter;
++import java.io.IOException;
++
++/**
++ * Pri Player entry point (added to Winlator 10.1, built into Pri Player): starts a Windows game straight from an
++ * .exe path. Extras: exe_path (required), title, exec_args.
++ * On first use it installs the system files and creates a "Pri Player" container, then maps the game's folder
++ * to drive G:, writes a desktop shortcut for the game and opens it — no manual steps in the Winlator UI.
++ */
++public class PriLaunchActivity extends AppCompatActivity {
++    static final String CONTAINER_NAME = "Pri Player";
++    static final String GAME_DRIVE = "G";
++
++    private File exe;
++    private String title, execArgs;
++    private ProgressDialog progress;
++
++    @Override protected void onCreate(Bundle b) {
++        super.onCreate(b);
++        String path = getIntent().getStringExtra("exe_path");
++        exe = path == null ? null : new File(path);
++        title = getIntent().getStringExtra("title");
++        execArgs = getIntent().getStringExtra("exec_args");
++        if (exe == null || !exe.getName().toLowerCase().endsWith(".exe")) { fail("Không có file .exe của game"); return; }
++        if (title == null || title.trim().isEmpty()) title = exe.getName().replaceFirst("(?i)\\.exe$", "");
++
++        if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
++            requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
++            return;
++        }
++        start();
++    }
++
++    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
++        super.onRequestPermissionsResult(code, perms, res);
++        if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) start();
++        else fail("Cần quyền bộ nhớ để mở game");
++    }
++
++    private void start() {
++        if (!exe.isFile()) { fail("Không tìm thấy file game:\n" + exe); return; }
++        ImageFs imageFs = ImageFs.find(this);
++        if (!imageFs.isValid() || imageFs.getVersion() < ImageFsInstaller.LATEST_VERSION) {
++            if (!new File(getFilesDir(), ImageFsInstaller.DOWNLOADED_IMAGEFS).isFile()) {
++                fail("Chưa tải hệ thống PC — vào Cài đặt › PC / Unity để tải");
++                return;
++            }
++            // First run: unpack Wine and the Linux system files (a minute or two), then continue.
++            ImageFsInstaller.installIfNeeded(this, this::withContainer);
++        } else {
++            withContainer();
++        }
++    }
++
++    private void withContainer() {
++        ContainerManager manager = new ContainerManager(this);
++        for (Container c : manager.getContainers())
++            if (CONTAINER_NAME.equals(c.getName())) { launch(c); return; }
++        try {
++            JSONObject data = new JSONObject();
++            data.put("name", CONTAINER_NAME);
++            data.put("box64Preset", Box86_64Preset.STABILITY); // Winlator's advice for Unity games
++            showProgress("Đang tạo môi trường Windows (chỉ lần đầu)…");
++            manager.createContainerAsync(data, c -> {
++                hideProgress();
++                if (c == null) fail("Không tạo được môi trường Windows"); else launch(c);
++            });
++        } catch (Exception e) {
++            fail("Không tạo được môi trường Windows");
++        }
++    }
++
++    private void launch(Container container) {
++        // Map the game's folder to G: (replacing the previous game's mapping); other drives stay as they were.
++        StringBuilder drives = new StringBuilder();
++        for (String[] d : container.drivesIterator()) if (!GAME_DRIVE.equals(d[0])) drives.append(d[0]).append(':').append(d[1]);
++        drives.append(GAME_DRIVE).append(':').append(exe.getParentFile().getAbsolutePath());
++        container.setDrives(drives.toString());
++        container.saveData();
++
++        File shortcut = new File(container.getDesktopDir(), safe(title) + ".desktop");
++        try {
++            shortcut.getParentFile().mkdirs();
++            String args = execArgs != null ? execArgs : (new File(exe.getParentFile(), "UnityPlayer.dll").isFile() ? "-force-gfx-direct" : "");
++            try (FileWriter w = new FileWriter(shortcut)) {
++                w.write("[Desktop Entry]\n");
++                w.write("Name=" + title + "\n");
++                w.write("Exec=env WINEPREFIX=\"/home/" + ImageFs.USER + "/.wine\" wine " + escape(GAME_DRIVE + ":\\" + exe.getName()) + "\n");
++                w.write("Type=Application\n");
++                w.write("StartupNotify=true\n");
++                w.write("StartupWMClass=" + exe.getName().toLowerCase() + "\n");
++                w.write("[Extra Data]\n");
++                if (!args.isEmpty()) w.write("execArgs=" + args + "\n");
++            }
++        } catch (IOException e) {
++            fail("Không ghi được lối tắt game");
++            return;
++        }
++        startActivity(new android.content.Intent(this, XServerDisplayActivity.class)
++                .putExtra("container_id", container.id)
++                .putExtra("shortcut_path", shortcut.getPath()));
++        finish();
++    }
++
++    /** Escaping Wine uses in .desktop Exec lines, undone by StringUtils.unescape: "\" → "\\\\", " " → "\ ". */
++    static String escape(String windowsPath) { return windowsPath.replace("\\", "\\\\\\\\").replace(" ", "\\ "); }
++
++    private static String safe(String s) { return s.replaceAll("[\\\\/:*?\"<>|]", " ").trim(); }
++
++    private void showProgress(String msg) {
++        progress = new ProgressDialog(this);
++        progress.setMessage(msg);
++        progress.setCancelable(false);
++        progress.show();
++    }
++
++    private void hideProgress() { if (progress != null) progress.dismiss(); }
++
++    private void fail(String msg) {
++        hideProgress();
++        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
++        finish();
++    }
++}
+diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
+index 1281d09..e74c923 100644
+--- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
++++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
+@@ -292,50 +292,49 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     @Override
+     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+         final GLRenderer renderer = xServerView.getRenderer();
+-        switch (item.getItemId()) {
+-            case R.id.main_menu_keyboard:
+-                AppUtils.showKeyboard(this);
+-                drawerLayout.closeDrawers();
+-                break;
+-            case R.id.main_menu_input_controls:
+-                showInputControlsDialog();
+-                drawerLayout.closeDrawers();
+-                break;
+-            case R.id.main_menu_toggle_fullscreen:
+-                renderer.toggleFullscreen();
+-                drawerLayout.closeDrawers();
+-                break;
+-            case R.id.main_menu_task_manager:
+-                (new TaskManagerDialog(this)).show();
+-                drawerLayout.closeDrawers();
+-                break;
+-            case R.id.main_menu_magnifier:
+-                if (magnifierView == null) {
+-                    final FrameLayout container = findViewById(R.id.FLXServerDisplay);
+-                    magnifierView = new MagnifierView(this);
+-                    magnifierView.setZoomButtonCallback((value) -> {
+-                        renderer.setMagnifierZoom(Mathf.clamp(renderer.getMagnifierZoom() + value, 1.0f, 3.0f));
+-                        magnifierView.setZoomValue(renderer.getMagnifierZoom());
+-                    });
++        int pressedId = item.getItemId(); // Pri: R ids are not constants in a library module
++        if (pressedId == R.id.main_menu_keyboard) {
++            AppUtils.showKeyboard(this);
++            drawerLayout.closeDrawers();
++        }
++        else if (pressedId == R.id.main_menu_input_controls) {
++            showInputControlsDialog();
++            drawerLayout.closeDrawers();
++        }
++        else if (pressedId == R.id.main_menu_toggle_fullscreen) {
++            renderer.toggleFullscreen();
++            drawerLayout.closeDrawers();
++        }
++        else if (pressedId == R.id.main_menu_task_manager) {
++            (new TaskManagerDialog(this)).show();
++            drawerLayout.closeDrawers();
++        }
++        else if (pressedId == R.id.main_menu_magnifier) {
++            if (magnifierView == null) {
++                final FrameLayout container = findViewById(R.id.FLXServerDisplay);
++                magnifierView = new MagnifierView(this);
++                magnifierView.setZoomButtonCallback((value) -> {
++                    renderer.setMagnifierZoom(Mathf.clamp(renderer.getMagnifierZoom() + value, 1.0f, 3.0f));
+                     magnifierView.setZoomValue(renderer.getMagnifierZoom());
+-                    magnifierView.setHideButtonCallback(() -> {
+-                        container.removeView(magnifierView);
+-                        magnifierView = null;
+-                    });
+-                    container.addView(magnifierView);
+-                }
+-                drawerLayout.closeDrawers();
+-                break;
+-            case R.id.main_menu_logs:
+-                debugDialog.show();
+-                drawerLayout.closeDrawers();
+-                break;
+-            case R.id.main_menu_touchpad_help:
+-                showTouchpadHelpDialog();
+-                break;
+-            case R.id.main_menu_exit:
+-                exit();
+-                break;
++                });
++                magnifierView.setZoomValue(renderer.getMagnifierZoom());
++                magnifierView.setHideButtonCallback(() -> {
++                    container.removeView(magnifierView);
++                    magnifierView = null;
++                });
++                container.addView(magnifierView);
++            }
++            drawerLayout.closeDrawers();
++        }
++        else if (pressedId == R.id.main_menu_logs) {
++            debugDialog.show();
++            drawerLayout.closeDrawers();
++        }
++        else if (pressedId == R.id.main_menu_touchpad_help) {
++            showTouchpadHelpDialog();
++        }
++        else if (pressedId == R.id.main_menu_exit) {
++            exit();
+         }
+         return true;
+     }
+diff --git a/app/src/main/java/com/winlator/container/Container.java b/app/src/main/java/com/winlator/container/Container.java
+index 0f4a363..8ef8eca 100644
+--- a/app/src/main/java/com/winlator/container/Container.java
++++ b/app/src/main/java/com/winlator/container/Container.java
+@@ -24,7 +24,7 @@ public class Container {
+     public static final String DEFAULT_DXWRAPPER = "dxvk";
+     public static final String DEFAULT_WINCOMPONENTS = "direct3d=1,directsound=1,directmusic=0,directshow=0,directplay=0,vcrun2010=1,wmdecoder=1";
+     public static final String FALLBACK_WINCOMPONENTS = "direct3d=0,directsound=0,directmusic=0,directshow=0,directplay=0,vcrun2010=0,wmdecoder=0";
+-    public static final String DEFAULT_DRIVES = "D:"+Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)+"E:/data/data/com.winlator/storage";
++    public static final String DEFAULT_DRIVES = "D:"+Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)+"E:/data/data/vn.pri.player/storage";
+     public static final byte STARTUP_SELECTION_NORMAL = 0;
+     public static final byte STARTUP_SELECTION_ESSENTIAL = 1;
+     public static final byte STARTUP_SELECTION_AGGRESSIVE = 2;
+diff --git a/app/src/main/java/com/winlator/core/WineUtils.java b/app/src/main/java/com/winlator/core/WineUtils.java
+index 4601974..9108984 100644
+--- a/app/src/main/java/com/winlator/core/WineUtils.java
++++ b/app/src/main/java/com/winlator/core/WineUtils.java
+@@ -33,7 +33,7 @@ public abstract class WineUtils {
+         for (String[] drive : container.drivesIterator()) {
+             File linkTarget = new File(drive[1]);
+             String path = linkTarget.getAbsolutePath();
+-            if (!linkTarget.isDirectory() && path.endsWith("/com.winlator/storage")) {
++            if (!linkTarget.isDirectory() && path.endsWith("/vn.pri.player/storage")) {
+                 linkTarget.mkdirs();
+                 FileUtils.chmod(linkTarget, 0771);
+             }
+diff --git a/app/src/main/java/com/winlator/winhandler/MIDIHandler.java b/app/src/main/java/com/winlator/winhandler/MIDIHandler.java
+deleted file mode 100644
+index aefc79a..0000000
+--- a/app/src/main/java/com/winlator/winhandler/MIDIHandler.java
++++ /dev/null
+@@ -1,298 +0,0 @@
+-package com.winlator.winhandler;
+-
+-import android.content.Context;
+-import android.media.midi.MidiDeviceInfo;
+-import android.media.midi.MidiManager;
+-import android.media.midi.MidiOutputPort;
+-import android.media.midi.MidiReceiver;
+-import android.os.Bundle;
+-import android.os.Handler;
+-import android.os.Looper;
+-
+-import java.io.IOException;
+-import java.net.DatagramPacket;
+-import java.net.DatagramSocket;
+-import java.net.InetAddress;
+-import java.net.InetSocketAddress;
+-import java.net.SocketTimeoutException;
+-import java.nio.ByteBuffer;
+-import java.nio.ByteOrder;
+-import java.util.List;
+-import java.util.concurrent.CopyOnWriteArrayList;
+-import java.util.concurrent.ExecutorService;
+-import java.util.concurrent.Executors;
+-import java.util.concurrent.TimeUnit;
+-import java.util.regex.Matcher;
+-import java.util.regex.Pattern;
+-
+-public class MIDIHandler {
+-    private static final int MIDI_DATA_PORT = 7950;
+-    public static final short CMD_NOTE_OFF = 0x80;
+-    public static final short CMD_NOTE_ON = 0x90;
+-    public static final short CMD_KEY_PRESSURE = 0xa0;
+-    public static final short CMD_CONTROL_CHANGE = 0xb0;
+-    public static final short CMD_PROGRAM_CHANGE = 0xc0;
+-    public static final short CMD_PITCH_BEND = 0xe0;
+-    private final ByteBuffer receiveData = ByteBuffer.allocate(16).order(ByteOrder.LITTLE_ENDIAN);
+-    private final DatagramPacket receivePacket = new DatagramPacket(receiveData.array(), 16);
+-    private DatagramSocket socket;
+-    private long nativePtr;
+-    private boolean opened = false;
+-    private ExecutorService executorService;
+-    private final List<Integer> midiInClients = new CopyOnWriteArrayList<>();
+-    private final WinHandler winHandler;
+-    private MidiOutputPort outputPort;
+-    private final MidiReceiver outputPortReceiver = new MidiReceiver() {
+-        @Override
+-        public void onSend(byte[] data, int offset, int count, long timestamp) throws IOException {
+-            for (int i = offset; i < count; i += 3) sendShortMsg(data[i+0], (byte)0, data[i+1], data[i+2]);
+-        }
+-    };
+-
+-    public MIDIHandler(WinHandler winHandler) {
+-        this.winHandler = winHandler;
+-    }
+-
+-    static {
+-        System.loadLibrary("midihandler");
+-    }
+-
+-    public void outputPortConnect() {
+-        String selectedDevice = winHandler.activity.getPreferences().getString("midi_input_device", "auto");
+-        if (selectedDevice.equals("none")) return;
+-
+-        MidiManager mm = (MidiManager)winHandler.activity.getSystemService(Context.MIDI_SERVICE);
+-        MidiDeviceInfo[] infos = mm.getDevices();
+-
+-        for (MidiDeviceInfo info : infos) {
+-            if (info.getOutputPortCount() > 0) {
+-                Bundle properties = info.getProperties();
+-                if (selectedDevice.equals("auto") || selectedDevice.equalsIgnoreCase(properties.getString(MidiDeviceInfo.PROPERTY_NAME))) {
+-                    mm.openDevice(info, (device) -> {
+-                        synchronized (outputPortReceiver) {
+-                            if (device == null || outputPort != null) return;
+-                            outputPort = device.openOutputPort(0);
+-                            outputPort.connect(outputPortReceiver);
+-                        }
+-                    }, new Handler(Looper.getMainLooper()));
+-                    break;
+-                }
+-            }
+-        }
+-    }
+-
+-    public void outputPortDisconnect() {
+-        synchronized (outputPortReceiver) {
+-            if (outputPort != null) {
+-                outputPort.disconnect(outputPortReceiver);
+-                outputPort = null;
+-            }
+-        }
+-    }
+-
+-    public boolean init() {
+-        if (nativePtr != 0) return true;
+-        long nativePtr = nativeAllocate();
+-        if (nativePtr != 0) {
+-            this.nativePtr = nativePtr;
+-            return true;
+-        }
+-        else return false;
+-    }
+-
+-    public void addClient(int port) {
+-        if (!midiInClients.contains(port)) midiInClients.add(port);
+-    }
+-
+-    public boolean sendShortMsg(byte command, byte channel, byte param1, byte param2) {
+-        if (!winHandler.initReceived || midiInClients.isEmpty()) return false;
+-        final ByteBuffer sendData = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+-        sendData.putInt(0, (byte)(command | channel));
+-        sendData.put(1, param1);
+-        sendData.put(2, param2);
+-
+-        for (final int port : midiInClients) {
+-            winHandler.addAction(() -> winHandler.sendPacket(port, sendData.array()));
+-        }
+-
+-        return true;
+-    }
+-
+-    public void open(final Runnable callback) {
+-        close();
+-        opened = true;
+-
+-        executorService = Executors.newSingleThreadExecutor();
+-        executorService.execute(() -> {
+-            try {
+-                socket = new DatagramSocket(null);
+-                socket.setReuseAddress(true);
+-                socket.setSoTimeout(1000);
+-                socket.bind(new InetSocketAddress((InetAddress)null, MIDI_DATA_PORT));
+-
+-                if (callback != null) callback.run();
+-
+-                while (opened) {
+-                    try {
+-                        socket.receive(receivePacket);
+-
+-                        receiveData.rewind();
+-                        boolean isShortData = receiveData.get() == 1;
+-                        processData(receiveData.get(), receiveData.get(), receiveData.get());
+-                    }
+-                    catch (SocketTimeoutException e) {}
+-                }
+-            }
+-            catch (IOException e) {}
+-        });
+-    }
+-
+-    public void close() {
+-        midiInClients.clear();
+-        if (!opened) return;
+-        opened = false;
+-
+-        if (executorService != null) {
+-            try {
+-                executorService.awaitTermination(2, TimeUnit.SECONDS);
+-            }
+-            catch (InterruptedException e) {}
+-            executorService = null;
+-        }
+-
+-        if (socket != null) {
+-            socket.close();
+-            socket = null;
+-        }
+-    }
+-
+-    private void processData(byte status, byte param1, byte param2) {
+-        int command = (status & 0xf0);
+-        int channel = (status & 0x0f);
+-
+-        switch (command) {
+-            case CMD_NOTE_OFF:
+-                noteOff(nativePtr, channel, param1);
+-                break;
+-            case CMD_NOTE_ON:
+-                noteOn(nativePtr, channel, param1, param2);
+-                break;
+-            case CMD_KEY_PRESSURE:
+-                keyPressure(nativePtr, channel, param1, param2);
+-                break;
+-            case CMD_CONTROL_CHANGE:
+-                controlChange(nativePtr, channel, param1, param2);
+-                break;
+-            case CMD_PROGRAM_CHANGE:
+-                programChange(nativePtr, channel, param1);
+-                break;
+-            case CMD_PITCH_BEND:
+-                pitchBend(nativePtr, channel, param1 + (param2 << 7));
+-                break;
+-        }
+-    }
+-
+-    public void noteOn(int channel, int note, int velocity) {
+-        noteOn(nativePtr, channel, note, velocity);
+-    }
+-
+-    public void noteOff(int channel, int note) {
+-        noteOff(nativePtr, channel, note);
+-    }
+-
+-    public void loadSoundFont(String soundfontPath) {
+-        loadSoundFont(nativePtr, soundfontPath);
+-    }
+-
+-    public void programChange(int channel, int program) {
+-        programChange(nativePtr, channel, program);
+-    }
+-
+-    public void destroy() {
+-        if (nativePtr != 0) {
+-            destroy(nativePtr);
+-            nativePtr = 0;
+-        }
+-    }
+-
+-    private native long nativeAllocate();
+-
+-    private native void destroy(long nativePtr);
+-
+-    private native void noteOn(long nativePtr, int channel, int note, int velocity);
+-
+-    private native void noteOff(long nativePtr, int channel, int note);
+-
+-    private native void keyPressure(long nativePtr, int channel, int key, int value);
+-
+-    private native void programChange(long nativePtr, int channel, int program);
+-
+-    private native void controlChange(long nativePtr, int channel, int control, int value);
+-
+-    private native void pitchBend(long nativePtr, int channel, int value);
+-
+-    private native void loadSoundFont(long nativePtr, String soundfontPath);
+-
+-    public static String[] getInstrumentNames() {
+-        return new String[]{"Acoustic Piano", "Bright Acoustic Piano", "Electric Grand Piano", "Honky-tonk Piano", "Electric Piano 1", "Electric Piano 2", "Harpsichord", "Clavi", "Celesta", "Glockenspiel", "Music Box", "Vibraphone", "Marimba", "Xylophone", "Tubular Bells", "Dulcimer", "Drawbar Organ", "Percussive Organ", "Rock Organ", "Church Organ", "Reed Organ", "Accordion", "Harmonica", "Tango Accordion", "Acoustic Guitar (nylon)", "Acoustic Guitar (steel)", "Electric Guitar (jazz)", "Electric Guitar (clean)", "Electric Guitar (muted)", "Overdriven Guitar", "Distortion Guitar", "Guitar harmonics", "Acoustic Bass", "Electric Bass (finger)", "Electric Bass (pick)", "Fretless Bass", "Slap Bass 1", "Slap Bass 2", "Synth Bass 1", "Synth Bass 2", "Violin", "Viola", "Cello", "Contrabass", "Tremolo Strings", "Pizzicato Strings", "Orchestral Harp", "Timpani", "String Ensemble 1", "String Ensemble 2", "SynthStrings 1", "SynthStrings 2", "Choir Aahs", "Voice Oohs", "Synth Voice", "Orchestra Hit", "Trumpet", "Trombone", "Tuba", "Muted Trumpet", "French Horn", "Brass Section", "SynthBrass 1", "SynthBrass 2", "Soprano Sax", "Alto Sax", "Tenor Sax", "Baritone Sax", "Oboe", "English Horn", "Bassoon", "Clarinet", "Piccolo", "Flute", "Recorder", "Pan Flute", "Blown Bottle", "Shakuhachi", "Whistle", "Ocarina", "Lead 1 (square)", "Lead 2 (sawtooth)", "Lead 3 (calliope)", "Lead 4 (chiff)", "Lead 5 (charang)", "Lead 6 (voice)", "Lead 7 (fifths)", "Lead 8 (bass + lead)", "Pad 1 (new age)", "Pad 2 (warm)", "Pad 3 (polysynth)", "Pad 4 (choir)", "Pad 5 (bowed)", "Pad 6 (metallic)", "Pad 7 (halo)", "Pad 8 (sweep)", "FX 1 (rain)", "FX 2 (soundtrack)", "FX 3 (crystal)", "FX 4 (atmosphere)", "FX 5 (brightness)", "FX 6 (goblins)", "FX 7 (echoes)", "FX 8 (sci-fi)", "Sitar", "Banjo", "Shamisen", "Koto", "Kalimba", "Bag pipe", "Fiddle", "Shanai", "Tinkle Bell", "Agogo", "Steel Drums", "Woodblock", "Taiko Drum", "Melodic Tom", "Synth Drum", "Reverse Cymbal", "Guitar Fret Noise", "Breath Noise", "Seashore", "Bird Tweet", "Telephone Ring", "Helicopter", "Applause", "Gunshot"};
+-    }
+-
+-    public static String[] getNotes() {
+-        byte octaves = 6;
+-        String[] symbols = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
+-        String[] notes = new String[symbols.length * octaves];
+-
+-        int index = 0;
+-        for (byte i = 1; i <= octaves; i++) {
+-            for (String symbol : symbols) notes[index++] = symbol+i;
+-        }
+-
+-        return notes;
+-    }
+-
+-    public static int parseNoteNumber(String note) {
+-        Pattern pattern = Pattern.compile("^([A-Za-z#]+)([0-9]{1})$");
+-        Matcher matcher = pattern.matcher(note);
+-
+-        int octave = 1;
+-        if (matcher.find()) {
+-            note = matcher.group(1);
+-            octave = Integer.parseInt(matcher.group(2));
+-        }
+-
+-        int offset = (octave - 1) * 12;
+-        switch (note) {
+-            case "C":
+-                return 0 + offset;
+-            case "C#":
+-            case "Db":
+-                return 1 + offset;
+-            case "D":
+-                return 2 + offset;
+-            case "D#":
+-            case "Eb":
+-                return 3 + offset;
+-            case "E":
+-                return 4 + offset;
+-            case "F":
+-                return 5 + offset;
+-            case "F#":
+-            case "Gb":
+-                return 6 + offset;
+-            case "G":
+-                return 7 + offset;
+-            case "G#":
+-            case "Ab":
+-                return 8 + offset;
+-            case "A":
+-                return 9 + offset;
+-            case "A#":
+-            case "Bb":
+-                return 10 + offset;
+-            case "B":
+-                return 11 + offset;
+-            default:
+-                return -1;
+-        }
+-    }
+-}
+diff --git a/app/src/main/java/com/winlator/xenvironment/ImageFsInstaller.java b/app/src/main/java/com/winlator/xenvironment/ImageFsInstaller.java
+index 5af84dc..90096bf 100644
+--- a/app/src/main/java/com/winlator/xenvironment/ImageFsInstaller.java
++++ b/app/src/main/java/com/winlator/xenvironment/ImageFsInstaller.java
+@@ -27,6 +27,8 @@ import java.util.concurrent.atomic.AtomicLong;
+ 
+ public abstract class ImageFsInstaller {
+     public static final byte LATEST_VERSION = 8;
++    /** Pri: where Pri Player stores the downloaded imagefs.txz (relative to the app's files dir). */
++    public static final String DOWNLOADED_IMAGEFS = "runtimes/pc/imagefs.txz";
+ 
+     private static void resetContainerImgVersions(Context context) {
+         ContainerManager manager = new ContainerManager(context);
+@@ -42,7 +44,7 @@ public abstract class ImageFsInstaller {
+         }
+     }
+ 
+-    private static void installFromAssets(final MainActivity activity) {
++    private static void installFromAssets(final AppCompatActivity activity, final Runnable onSuccess) {
+         AppUtils.keepScreenOn(activity);
+         ImageFs imageFs = ImageFs.find(activity);
+         final File rootDir = imageFs.getRootDir();
+@@ -54,10 +56,12 @@ public abstract class ImageFsInstaller {
+         Executors.newSingleThreadExecutor().execute(() -> {
+             clearRootDir(rootDir);
+             final byte compressionRatio = 22;
+-            final long contentLength = (long)(FileUtils.getSize(activity, "imagefs.txz") * (100.0f / compressionRatio));
++            // Pri: the system files are downloaded by Pri Player on demand instead of shipping in the APK.
++            final File downloaded = new File(activity.getFilesDir(), DOWNLOADED_IMAGEFS);
++            final long contentLength = (long)(downloaded.length() * (100.0f / compressionRatio));
+             AtomicLong totalSizeRef = new AtomicLong();
+ 
+-            boolean success = TarCompressorUtils.extract(TarCompressorUtils.Type.XZ, activity, "imagefs.txz", rootDir, (file, size) -> {
++            boolean success = TarCompressorUtils.extract(TarCompressorUtils.Type.XZ, downloaded, rootDir, (file, size) -> {
+                 if (size > 0) {
+                     long totalSize = totalSizeRef.addAndGet(size);
+                     final int progress = (int)(((float)totalSize / contentLength) * 100);
+@@ -67,18 +71,24 @@ public abstract class ImageFsInstaller {
+             });
+ 
+             if (success) {
++                downloaded.delete(); // unpacked: the 166 MB archive is no longer needed
+                 imageFs.createImgVersionFile(LATEST_VERSION);
+                 resetContainerImgVersions(activity);
+             }
+             else AppUtils.showToast(activity, R.string.unable_to_install_system_files);
+ 
+             dialog.closeOnUiThread();
++            if (success && onSuccess != null) activity.runOnUiThread(onSuccess); // Pri: continue launching the game
+         });
+     }
+ 
+-    public static void installIfNeeded(final MainActivity activity) {
++    public static void installIfNeeded(final MainActivity activity) { installIfNeeded(activity, null); }
++
++    /** Pri: also usable from PriLaunchActivity, running onSuccess once the system files are in place. */
++    public static void installIfNeeded(final AppCompatActivity activity, final Runnable onSuccess) {
+         ImageFs imageFs = ImageFs.find(activity);
+-        if (!imageFs.isValid() || imageFs.getVersion() < LATEST_VERSION) installFromAssets(activity);
++        if (!imageFs.isValid() || imageFs.getVersion() < LATEST_VERSION) installFromAssets(activity, onSuccess);
++        else if (onSuccess != null) onSuccess.run();
+     }
+ 
+     private static void clearOptDir(File optDir) {
+diff --git a/app/src/main/res/drawable-hdpi/logo.png b/app/src/main/res/drawable-hdpi/winlator_logo.png
+similarity index 100%
+rename from app/src/main/res/drawable-hdpi/logo.png
+rename to app/src/main/res/drawable-hdpi/winlator_logo.png
+diff --git a/app/src/main/res/layout/about_dialog.xml b/app/src/main/res/layout/about_dialog.xml
+index c1a12de..17dffa8 100644
+--- a/app/src/main/res/layout/about_dialog.xml
++++ b/app/src/main/res/layout/about_dialog.xml
+@@ -47,7 +47,7 @@
+             <ImageView
+                 android:layout_width="70dp"
+                 android:layout_height="70dp"
+-                android:src="@mipmap/ic_launcher" />
++                android:src="@drawable/winlator_logo" />
+         </LinearLayout>
+ 
+         <View style="@style/HorizontalLine" />
+diff --git a/app/src/main/res/layout/main_menu_header.xml b/app/src/main/res/layout/main_menu_header.xml
+index e4cb512..1668846 100644
+--- a/app/src/main/res/layout/main_menu_header.xml
++++ b/app/src/main/res/layout/main_menu_header.xml
+@@ -11,5 +11,5 @@
+         android:layout_width="153dp"
+         android:layout_height="52dp"
+         android:layout_gravity="left|bottom"
+-        android:src="@drawable/logo" />
++        android:src="@drawable/winlator_logo" />
+ </FrameLayout>
+\ No newline at end of file
