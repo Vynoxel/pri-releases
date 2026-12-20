@@ -1,0 +1,10 @@
+{
+  "version": "2.2.0",
+  "notes": "- Cập nhật ngay trong app, không cần GitHub Releases\n- Sửa vạch sọc dưới nền mờ ở thư viện\n- Làm rối mã trong APK",
+  "size": 103693930,
+  "sha256": "ea4d7331b49157784c91701fddc266f9a93a2d5cc6ee27eef46e1fa478238626",
+  "parts": [
+    "apk/PriPlayer-2.2.0.apk.part00",
+    "apk/PriPlayer-2.2.0.apk.part01"
+  ]
+}
