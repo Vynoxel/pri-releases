@@ -1,10 +1,10 @@
 {
-  "version": "3.0.0",
-  "notes": "Kho game: tải xong tự cài thẳng vào thư viện (không còn lưu vào Download)\nTự lấy ảnh bìa, engine và dung lượng từ bên trong file game\nTrang game trong Kho làm lại: ảnh lớn, nhãn, nút có thanh tiến trình",
-  "size": 103715222,
-  "sha256": "ec26910b714e5f9c7316fbbcad2b1a402a44c89b7fa07631802df4b8f2a71b69",
+  "version": "3.1.0",
+  "notes": "Tự kiểm tra cập nhật mỗi khi mở app\nThông báo cập nhật mới: có gì mới, dung lượng, thanh tải ngay trong thông báo",
+  "size": 103716954,
+  "sha256": "0845c8570955e16e0d295822cb72a5f3802a5f60de0bf74fec0c9c886ea0a1f4",
   "parts": [
-    "apk/PriPlayer-3.0.0.apk.part00",
-    "apk/PriPlayer-3.0.0.apk.part01"
+    "apk/PriPlayer-3.1.0.apk.part00",
+    "apk/PriPlayer-3.1.0.apk.part01"
   ]
 }
