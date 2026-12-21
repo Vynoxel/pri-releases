@@ -1,10 +1,10 @@
 {
-  "version": "3.5.5",
-  "notes": "Sửa lỗi game HTML5 bị nháy xanh mỗi khi chạm vào màn hình.",
-  "size": 103725966,
-  "sha256": "c3403fcb3b5a288a5aeb858c568841bba6d5812cbc1635189d0a4dbdea56c106",
+  "version": "3.5.6",
+  "notes": "Game KiriKiri (KAG3) mở nhanh hơn nhiều: bỏ nhật ký gỡ lỗi chi tiết, đọc macro nhanh hơn, dò mã hoá chữ nhanh hơn.",
+  "size": 103726842,
+  "sha256": "dd45fbdc15694a6f8d03ed610ce574ae2a2ce1aa06b6d4d8b07880ba68d8317a",
   "parts": [
-    "apk/PriPlayer-3.5.5.apk.part00",
-    "apk/PriPlayer-3.5.5.apk.part01"
+    "apk/PriPlayer-3.5.6.apk.part00",
+    "apk/PriPlayer-3.5.6.apk.part01"
   ]
 }
