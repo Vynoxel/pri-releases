@@ -1,10 +1,10 @@
 {
-  "version": "3.3.0",
-  "notes": "Trang game trong Kho có thêm ảnh trong game (bấm để xem lớn)\nPhần giới thiệu game chi tiết hơn",
-  "size": 103720486,
-  "sha256": "eb8252fd09d88054c28b7eca5eb26e443999db4f618a24499752e4bd6f654210",
+  "version": "3.3.1",
+  "notes": "Sửa lỗi xóa game phải thoát app vào lại mới mất khỏi thư viện",
+  "size": 103720422,
+  "sha256": "bda85f8bd4041591150520eeb1fe82cd4a0406cb2eb8db47bd40a221f74aba4c",
   "parts": [
-    "apk/PriPlayer-3.3.0.apk.part00",
-    "apk/PriPlayer-3.3.0.apk.part01"
+    "apk/PriPlayer-3.3.1.apk.part00",
+    "apk/PriPlayer-3.3.1.apk.part01"
   ]
 }
