@@ -1,10 +1,10 @@
 {
-  "version": "2.8.1",
-  "notes": "Kho game: thêm thư mục game Google Drive đầu tiên\nChữ VietHoa trong tên file thành nhãn Việt hóa",
-  "size": 103710054,
-  "sha256": "d4913e468c54719a1f902a5581603aed4a8be11234e673a9ba1606d11ae99cdc",
+  "version": "2.9.0",
+  "notes": "Bảo vệ link kho game",
+  "size": 103710238,
+  "sha256": "658e88cc2a2ac0ffc108aeb65d8d8114be501b45f3142493c78f9168ab242343",
   "parts": [
-    "apk/PriPlayer-2.8.1.apk.part00",
-    "apk/PriPlayer-2.8.1.apk.part01"
+    "apk/PriPlayer-2.9.0.apk.part00",
+    "apk/PriPlayer-2.9.0.apk.part01"
   ]
 }
