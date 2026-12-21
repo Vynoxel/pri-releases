@@ -1,10 +1,10 @@
 {
-  "version": "3.5.4",
-  "notes": "Sửa game KiriKiri/KAG3 bị màn hình đen chỉ có nút chờ nhấp nháy (lỗi đọc dấu \\ cuối dòng của kịch bản). Sửa lỗi hiệu ứng rung màn hình [quake].",
-  "size": 103725882,
-  "sha256": "42ab41f70e0cf5b0e2b4547a6a340d0d25ae49f152cbec05bbd6707711254dd4",
+  "version": "3.5.5",
+  "notes": "Sửa lỗi game HTML5 bị nháy xanh mỗi khi chạm vào màn hình.",
+  "size": 103725966,
+  "sha256": "c3403fcb3b5a288a5aeb858c568841bba6d5812cbc1635189d0a4dbdea56c106",
   "parts": [
-    "apk/PriPlayer-3.5.4.apk.part00",
-    "apk/PriPlayer-3.5.4.apk.part01"
+    "apk/PriPlayer-3.5.5.apk.part00",
+    "apk/PriPlayer-3.5.5.apk.part01"
   ]
 }
