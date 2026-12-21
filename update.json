@@ -1,10 +1,10 @@
 {
-  "version": "2.5.0",
-  "notes": "Mới: Kho game — xem và tải game ngay trong app (nút cửa hàng trên thanh trên cùng)\nTải nền bằng trình tải của Android, tải xong bấm Thêm vào thư viện\nGame 18+ chỉ hiện sau khi xác nhận tuổi",
-  "size": 103702938,
-  "sha256": "f682c98eadd22e479efeafd33d972cdc36142ebde78c9e0b254565aa198fbf4d",
+  "version": "2.6.0",
+  "notes": "Kho game: nút + để thêm kho (repo GitHub hoặc link catalog.json)\nGame upload lên GitHub Releases tự hiện trong Kho game, tự điền tên, phiên bản, dung lượng, ảnh bìa, engine",
+  "size": 103705718,
+  "sha256": "1977dcbd5835de88a3ef16442d8c59d500bd8cf68418831bc1ee6923bbe5c78c",
   "parts": [
-    "apk/PriPlayer-2.5.0.apk.part00",
-    "apk/PriPlayer-2.5.0.apk.part01"
+    "apk/PriPlayer-2.6.0.apk.part00",
+    "apk/PriPlayer-2.6.0.apk.part01"
   ]
 }
