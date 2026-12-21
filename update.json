@@ -1,10 +1,10 @@
 {
-  "version": "3.5.10",
-  "notes": "Xoá game là game biến mất khỏi thư viện ngay, không phải chờ tải lại.",
-  "size": 103728610,
-  "sha256": "ab030b3042b0ae1b57f4815a89e679ba5cd60e350ebb277fb1d266620a496d74",
+  "version": "3.5.11",
+  "notes": "Sửa game KiriKiri bị kẹt không bấm được (ví dụ màn kết quả Trò chơi Huấn luyện) sau khi âm thanh bị tạm dừng.",
+  "size": 103728910,
+  "sha256": "405a1511cf617c684ad837d474879f9164be7bde5332dd2db4956c14274968d0",
   "parts": [
-    "apk/PriPlayer-3.5.10.apk.part00",
-    "apk/PriPlayer-3.5.10.apk.part01"
+    "apk/PriPlayer-3.5.11.apk.part00",
+    "apk/PriPlayer-3.5.11.apk.part01"
   ]
 }
