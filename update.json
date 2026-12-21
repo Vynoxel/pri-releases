@@ -1,10 +1,10 @@
 {
-  "version": "3.1.0",
-  "notes": "Tự kiểm tra cập nhật mỗi khi mở app\nThông báo cập nhật mới: có gì mới, dung lượng, thanh tải ngay trong thông báo",
-  "size": 103716954,
-  "sha256": "0845c8570955e16e0d295822cb72a5f3802a5f60de0bf74fec0c9c886ea0a1f4",
+  "version": "3.2.0",
+  "notes": "Kho game làm lại: game nổi bật, lọc theo thể loại, nhãn engine / Việt hóa / 18+ trên ảnh\nThể loại game tự gắn theo ảnh bìa, tên tiếng Việt và mô tả tự điền\nTự đọc phiên bản trong file game",
+  "size": 103719334,
+  "sha256": "7c523a5060c4bafe4eb7207b8e3618844c2d56e334148e6029b6fd578ee2f7f6",
   "parts": [
-    "apk/PriPlayer-3.1.0.apk.part00",
-    "apk/PriPlayer-3.1.0.apk.part01"
+    "apk/PriPlayer-3.2.0.apk.part00",
+    "apk/PriPlayer-3.2.0.apk.part01"
   ]
 }
