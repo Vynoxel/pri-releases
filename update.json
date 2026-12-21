@@ -1,10 +1,10 @@
 {
-  "version": "2.3.0",
-  "notes": "- Thêm Báo lỗi (Cài đặt › Báo lỗi, menu trong game)\n- App bị văng sẽ hỏi gửi báo lỗi ở lần mở sau",
-  "size": 103696674,
-  "sha256": "ca75488a13ad9a310f1716fd80adde5ef1aedf8d4d9fa85d25b8026764dd6513",
+  "version": "2.4.0",
+  "notes": "- Báo lỗi gửi thẳng cho nhà phát triển, không cần tài khoản: Cài đặt › Báo lỗi › Gửi",
+  "size": 103697570,
+  "sha256": "2fa1a2b7ad37e1476a65638af8382459992e9c53aea42ffe2a104d14e39e6156",
   "parts": [
-    "apk/PriPlayer-2.3.0.apk.part00",
-    "apk/PriPlayer-2.3.0.apk.part01"
+    "apk/PriPlayer-2.4.0.apk.part00",
+    "apk/PriPlayer-2.4.0.apk.part01"
   ]
 }
