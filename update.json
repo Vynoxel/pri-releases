@@ -1,10 +1,10 @@
 {
-  "version": "3.2.1",
-  "notes": "Sửa khoảng trống lớn dưới tên game trong Kho game",
-  "size": 103719410,
-  "sha256": "67b1c8b8e831d8f8c9c8de323742a8b33a7c02df41ad910ed6a6a6cf1d685621",
+  "version": "3.3.0",
+  "notes": "Trang game trong Kho có thêm ảnh trong game (bấm để xem lớn)\nPhần giới thiệu game chi tiết hơn",
+  "size": 103720486,
+  "sha256": "eb8252fd09d88054c28b7eca5eb26e443999db4f618a24499752e4bd6f654210",
   "parts": [
-    "apk/PriPlayer-3.2.1.apk.part00",
-    "apk/PriPlayer-3.2.1.apk.part01"
+    "apk/PriPlayer-3.3.0.apk.part00",
+    "apk/PriPlayer-3.3.0.apk.part01"
   ]
 }
