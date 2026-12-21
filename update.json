@@ -1,10 +1,10 @@
 {
-  "version": "3.5.2",
-  "notes": "Sửa lỗi không nhận game khi thư mục trong file nén có tên bắt đầu bằng dấu chấm.",
-  "size": 103724998,
-  "sha256": "318b4026431496ecd3c2441d6d96065f77829c9ec0ecc53afb2acbc1adc6b066",
+  "version": "3.5.3",
+  "notes": "Sửa lỗi KiriKiri \"Cannot convert given narrow string to wide string\" khi chạy game giải nén (thư mục, không có .xp3), nhất là game đã chép bản dịch. Nhận diện Shift-JIS chính xác hơn.",
+  "size": 103725450,
+  "sha256": "7a6ec61406f43c4494aa455bf70f69b1619fa955485a7f77a0b682b7a26ed261",
   "parts": [
-    "apk/PriPlayer-3.5.2.apk.part00",
-    "apk/PriPlayer-3.5.2.apk.part01"
+    "apk/PriPlayer-3.5.3.apk.part00",
+    "apk/PriPlayer-3.5.3.apk.part01"
   ]
 }
