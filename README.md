@@ -18,4 +18,4 @@ Phần chạy game Windows dùng [Winlator](https://github.com/brunodev85/winlat
  "description": "Mô tả ngắn", "tags": ["Việt hóa"], "adult": false}
 ```
 
-`url` phải là link tải trực tiếp (https) tới file .zip/.7z/.rar. Chỉ đưa game bạn có quyền chia sẻ.
+`url` là link https tới file .zip/.7z/.rar: link tải thẳng, hoặc link chia sẻ Google Drive, Mediafire, Pixeldrain, OneDrive, Dropbox (app tự bỏ qua trang xác nhận). `file`, `size` có thể bỏ trống, app tự lấy từ link. Mega chưa hỗ trợ. Chỉ đưa game bạn có quyền chia sẻ.

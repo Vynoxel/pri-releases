@@ -1,10 +1,10 @@
 {
-  "version": "2.6.0",
-  "notes": "Kho game: nút + để thêm kho (repo GitHub hoặc link catalog.json)\nGame upload lên GitHub Releases tự hiện trong Kho game, tự điền tên, phiên bản, dung lượng, ảnh bìa, engine",
-  "size": 103705718,
-  "sha256": "1977dcbd5835de88a3ef16442d8c59d500bd8cf68418831bc1ee6923bbe5c78c",
+  "version": "2.7.0",
+  "notes": "Dán link Google Drive, Mediafire, Pixeldrain, OneDrive, Dropbox ở Thêm game: tải thẳng, không cần bấm xác nhận, tự điền tên file và dung lượng\nKho game nhận các link này luôn",
+  "size": 103709254,
+  "sha256": "3a0c98242f8f57f2d30655a438efdcb0423ebccad03aa5eaabbfb37ce673c259",
   "parts": [
-    "apk/PriPlayer-2.6.0.apk.part00",
-    "apk/PriPlayer-2.6.0.apk.part01"
+    "apk/PriPlayer-2.7.0.apk.part00",
+    "apk/PriPlayer-2.7.0.apk.part01"
   ]
 }
