@@ -1,10 +1,10 @@
 {
-  "version": "3.5.7",
-  "notes": "Mở app hiện thư viện game ngay: nhớ tên và ảnh bìa game, không còn hiện màn hình \"Thêm game\" trong lúc đang tải danh sách.",
-  "size": 103727254,
-  "sha256": "ab62ea0d15c8ffe6eb781bd7f73aa822f1d22cb07c938ce3d9369298a9be4ab9",
+  "version": "3.5.8",
+  "notes": "Mở app là hiện ngay danh sách game đã lưu từ lần trước, sau đó app tự cập nhật ở nền.",
+  "size": 103727838,
+  "sha256": "bea05ae59cbda9f97811efe80fea878ec19e68b9267b2fab78e5ad4609550b2f",
   "parts": [
-    "apk/PriPlayer-3.5.7.apk.part00",
-    "apk/PriPlayer-3.5.7.apk.part01"
+    "apk/PriPlayer-3.5.8.apk.part00",
+    "apk/PriPlayer-3.5.8.apk.part01"
   ]
 }
