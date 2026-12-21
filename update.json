@@ -1,10 +1,10 @@
 {
-  "version": "3.5.0",
-  "notes": "Chạy được game KiriKiri KAG3 (thêm KAGParser, menu, phông chữ; tự nhận mã Shift-JIS). Lần chơi game KiriKiri đầu tiên sẽ tải lại engine (~9 MB).",
-  "size": 103723466,
-  "sha256": "9f1b7791f85cf18322f481276264f3f11f43766ec069e8c544ab95759d817893",
+  "version": "3.5.1",
+  "notes": "Chạy được game KiriKiri dạng thư mục đã giải nén (không có file .xp3).",
+  "size": 103724954,
+  "sha256": "07c14c1b149070f4aa4d6653d7704f33b2294817fa30ee3ecd522eb1bf75a706",
   "parts": [
-    "apk/PriPlayer-3.5.0.apk.part00",
-    "apk/PriPlayer-3.5.0.apk.part01"
+    "apk/PriPlayer-3.5.1.apk.part00",
+    "apk/PriPlayer-3.5.1.apk.part01"
   ]
 }
