@@ -1,10 +1,10 @@
 {
-  "version": "3.5.9",
-  "notes": "Game KiriKiri dạng thư mục bớt giật: app tải trước ảnh và âm thanh của cảnh sắp chiếu thay vì đọc lúc cần.",
-  "size": 103728550,
-  "sha256": "de7d127fe6bf70308d3b20559af52bafb581ecc4a955a23e81f227544cd8703f",
+  "version": "3.5.10",
+  "notes": "Xoá game là game biến mất khỏi thư viện ngay, không phải chờ tải lại.",
+  "size": 103728610,
+  "sha256": "ab030b3042b0ae1b57f4815a89e679ba5cd60e350ebb277fb1d266620a496d74",
   "parts": [
-    "apk/PriPlayer-3.5.9.apk.part00",
-    "apk/PriPlayer-3.5.9.apk.part01"
+    "apk/PriPlayer-3.5.10.apk.part00",
+    "apk/PriPlayer-3.5.10.apk.part01"
   ]
 }
