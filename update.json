@@ -1,10 +1,10 @@
 {
-  "version": "2.9.0",
-  "notes": "Bảo vệ link kho game",
-  "size": 103710238,
-  "sha256": "658e88cc2a2ac0ffc108aeb65d8d8114be501b45f3142493c78f9168ab242343",
+  "version": "3.0.0",
+  "notes": "Kho game: tải xong tự cài thẳng vào thư viện (không còn lưu vào Download)\nTự lấy ảnh bìa, engine và dung lượng từ bên trong file game\nTrang game trong Kho làm lại: ảnh lớn, nhãn, nút có thanh tiến trình",
+  "size": 103715222,
+  "sha256": "ec26910b714e5f9c7316fbbcad2b1a402a44c89b7fa07631802df4b8f2a71b69",
   "parts": [
-    "apk/PriPlayer-2.9.0.apk.part00",
-    "apk/PriPlayer-2.9.0.apk.part01"
+    "apk/PriPlayer-3.0.0.apk.part00",
+    "apk/PriPlayer-3.0.0.apk.part01"
   ]
 }
