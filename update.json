@@ -1,10 +1,10 @@
 {
-  "version": "3.5.1",
-  "notes": "Chạy được game KiriKiri dạng thư mục đã giải nén (không có file .xp3).",
-  "size": 103724954,
-  "sha256": "07c14c1b149070f4aa4d6653d7704f33b2294817fa30ee3ecd522eb1bf75a706",
+  "version": "3.5.2",
+  "notes": "Sửa lỗi không nhận game khi thư mục trong file nén có tên bắt đầu bằng dấu chấm.",
+  "size": 103724998,
+  "sha256": "318b4026431496ecd3c2441d6d96065f77829c9ec0ecc53afb2acbc1adc6b066",
   "parts": [
-    "apk/PriPlayer-3.5.1.apk.part00",
-    "apk/PriPlayer-3.5.1.apk.part01"
+    "apk/PriPlayer-3.5.2.apk.part00",
+    "apk/PriPlayer-3.5.2.apk.part01"
   ]
 }
