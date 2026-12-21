@@ -1,10 +1,10 @@
 {
-  "version": "3.5.6",
-  "notes": "Game KiriKiri (KAG3) mở nhanh hơn nhiều: bỏ nhật ký gỡ lỗi chi tiết, đọc macro nhanh hơn, dò mã hoá chữ nhanh hơn.",
-  "size": 103726842,
-  "sha256": "dd45fbdc15694a6f8d03ed610ce574ae2a2ce1aa06b6d4d8b07880ba68d8317a",
+  "version": "3.5.7",
+  "notes": "Mở app hiện thư viện game ngay: nhớ tên và ảnh bìa game, không còn hiện màn hình \"Thêm game\" trong lúc đang tải danh sách.",
+  "size": 103727254,
+  "sha256": "ab62ea0d15c8ffe6eb781bd7f73aa822f1d22cb07c938ce3d9369298a9be4ab9",
   "parts": [
-    "apk/PriPlayer-3.5.6.apk.part00",
-    "apk/PriPlayer-3.5.6.apk.part01"
+    "apk/PriPlayer-3.5.7.apk.part00",
+    "apk/PriPlayer-3.5.7.apk.part01"
   ]
 }
