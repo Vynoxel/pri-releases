@@ -1,10 +1,10 @@
 {
-  "version": "2.4.0",
-  "notes": "- Báo lỗi gửi thẳng cho nhà phát triển, không cần tài khoản: Cài đặt › Báo lỗi › Gửi",
-  "size": 103697570,
-  "sha256": "2fa1a2b7ad37e1476a65638af8382459992e9c53aea42ffe2a104d14e39e6156",
+  "version": "2.5.0",
+  "notes": "Mới: Kho game — xem và tải game ngay trong app (nút cửa hàng trên thanh trên cùng)\nTải nền bằng trình tải của Android, tải xong bấm Thêm vào thư viện\nGame 18+ chỉ hiện sau khi xác nhận tuổi",
+  "size": 103702938,
+  "sha256": "f682c98eadd22e479efeafd33d972cdc36142ebde78c9e0b254565aa198fbf4d",
   "parts": [
-    "apk/PriPlayer-2.4.0.apk.part00",
-    "apk/PriPlayer-2.4.0.apk.part01"
+    "apk/PriPlayer-2.5.0.apk.part00",
+    "apk/PriPlayer-2.5.0.apk.part01"
   ]
 }
