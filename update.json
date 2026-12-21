@@ -1,10 +1,10 @@
 {
-  "version": "3.5.3",
-  "notes": "Sửa lỗi KiriKiri \"Cannot convert given narrow string to wide string\" khi chạy game giải nén (thư mục, không có .xp3), nhất là game đã chép bản dịch. Nhận diện Shift-JIS chính xác hơn.",
-  "size": 103725450,
-  "sha256": "7a6ec61406f43c4494aa455bf70f69b1619fa955485a7f77a0b682b7a26ed261",
+  "version": "3.5.4",
+  "notes": "Sửa game KiriKiri/KAG3 bị màn hình đen chỉ có nút chờ nhấp nháy (lỗi đọc dấu \\ cuối dòng của kịch bản). Sửa lỗi hiệu ứng rung màn hình [quake].",
+  "size": 103725882,
+  "sha256": "42ab41f70e0cf5b0e2b4547a6a340d0d25ae49f152cbec05bbd6707711254dd4",
   "parts": [
-    "apk/PriPlayer-3.5.3.apk.part00",
-    "apk/PriPlayer-3.5.3.apk.part01"
+    "apk/PriPlayer-3.5.4.apk.part00",
+    "apk/PriPlayer-3.5.4.apk.part01"
   ]
 }
