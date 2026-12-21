@@ -1,10 +1,10 @@
 {
-  "version": "3.3.1",
-  "notes": "Sửa lỗi xóa game phải thoát app vào lại mới mất khỏi thư viện",
-  "size": 103720422,
-  "sha256": "bda85f8bd4041591150520eeb1fe82cd4a0406cb2eb8db47bd40a221f74aba4c",
+  "version": "3.4.0",
+  "notes": "Kho game cập nhật nhanh hơn: game mới hiện ngay khi được thêm",
+  "size": 103720502,
+  "sha256": "4d378705b948f413e70b347238528321dc7006a5607bd6956155f9b40281e399",
   "parts": [
-    "apk/PriPlayer-3.3.1.apk.part00",
-    "apk/PriPlayer-3.3.1.apk.part01"
+    "apk/PriPlayer-3.4.0.apk.part00",
+    "apk/PriPlayer-3.4.0.apk.part01"
   ]
 }
