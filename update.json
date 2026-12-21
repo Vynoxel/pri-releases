@@ -1,10 +1,10 @@
 {
-  "version": "2.7.0",
-  "notes": "Dán link Google Drive, Mediafire, Pixeldrain, OneDrive, Dropbox ở Thêm game: tải thẳng, không cần bấm xác nhận, tự điền tên file và dung lượng\nKho game nhận các link này luôn",
-  "size": 103709254,
-  "sha256": "3a0c98242f8f57f2d30655a438efdcb0423ebccad03aa5eaabbfb37ce673c259",
+  "version": "2.8.0",
+  "notes": "Kho game đọc được cả thư mục Google Drive, Mediafire, Pixeldrain: game bỏ vào thư mục tự hiện cho mọi người, tự điền tên, phiên bản, ảnh bìa",
+  "size": 103709986,
+  "sha256": "4b0bc272b1ba6fc99e5403bbdb8405ea2f41882385649e47af43f1946befde5e",
   "parts": [
-    "apk/PriPlayer-2.7.0.apk.part00",
-    "apk/PriPlayer-2.7.0.apk.part01"
+    "apk/PriPlayer-2.8.0.apk.part00",
+    "apk/PriPlayer-2.8.0.apk.part01"
   ]
 }
