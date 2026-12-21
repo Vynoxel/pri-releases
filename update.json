@@ -1,10 +1,10 @@
 {
-  "version": "3.2.0",
-  "notes": "Kho game làm lại: game nổi bật, lọc theo thể loại, nhãn engine / Việt hóa / 18+ trên ảnh\nThể loại game tự gắn theo ảnh bìa, tên tiếng Việt và mô tả tự điền\nTự đọc phiên bản trong file game",
-  "size": 103719334,
-  "sha256": "7c523a5060c4bafe4eb7207b8e3618844c2d56e334148e6029b6fd578ee2f7f6",
+  "version": "3.2.1",
+  "notes": "Sửa khoảng trống lớn dưới tên game trong Kho game",
+  "size": 103719410,
+  "sha256": "67b1c8b8e831d8f8c9c8de323742a8b33a7c02df41ad910ed6a6a6cf1d685621",
   "parts": [
-    "apk/PriPlayer-3.2.0.apk.part00",
-    "apk/PriPlayer-3.2.0.apk.part01"
+    "apk/PriPlayer-3.2.1.apk.part00",
+    "apk/PriPlayer-3.2.1.apk.part01"
   ]
 }
