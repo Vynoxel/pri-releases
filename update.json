@@ -1,10 +1,10 @@
 {
-  "version": "3.6.0",
-  "notes": "Hỗ trợ game Flash (.swf)! Chạy bằng Ruffle (tải một lần ~11 MB). Thêm được file .swf lẻ, thư mục hoặc file nén có .swf.",
-  "size": 103732053,
-  "sha256": "5728b20bcc39c7c9111b362aebd5db6223f8d144745fe7b79294845c4d0ed8bf",
+  "version": "3.6.1",
+  "notes": "Flash: hiển thị đúng chữ tiếng Việt trong game Flash đã dịch",
+  "size": 104158493,
+  "sha256": "2af2335efe467a14e97c8afb62db355a6ba27a0fdfe9de62f3a299235bc8a67e",
   "parts": [
-    "apk/PriPlayer-3.6.0.apk.part00",
-    "apk/PriPlayer-3.6.0.apk.part01"
+    "apk/PriPlayer-3.6.1.apk.part00",
+    "apk/PriPlayer-3.6.1.apk.part01"
   ]
 }
